@@ -54,7 +54,7 @@ function M.delete_hidden_buffers()
   vim.notify(msg)
 end
 
--- package.json of the project root in a float, q closes it
+-- package.json of the project root in an editable float, q closes it
 function M.open_package_json()
   local path = Kasui92.root() .. "/package.json"
   if vim.fn.filereadable(path) == 0 then
@@ -67,6 +67,8 @@ function M.open_package_json()
     title = " package.json ",
     title_pos = "center",
     border = true,
+    -- Snacks loads file buffers as a readonly preview; the buffer is reused for the whole session
+    bo = { modifiable = true, readonly = false },
     wo = { cursorline = true, number = true },
     keys = { q = "close" },
   })

@@ -15,3 +15,5 @@
   open = "!gh browse"
   type = cat-file -t
   dump = cat-file -p
+  f = fetch
+  fp = fetch --prune

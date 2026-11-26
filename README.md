@@ -1,5 +1,3 @@
-![Neovim](./images/neovim.png)
-
 # dotfiles
 
 > What are we, if not the sum of our dotfiles?

@@ -9,7 +9,8 @@ description: Propose and create git commits. Use when the user asks to commit, w
 
 1. Read `git status` and `git diff` (staged and unstaged) and `git log --oneline -20`.
 2. Group the changes by concern: one commit per logical change, files split by hunk when needed.
-3. Show the proposed split (files and message for each commit) and wait for approval. Never commit before it.
+3. Branch: the default branch, unless the user asked for a branch or agreed to a pull request. When a change deserves its own pull request (large or risky, or waiting on something else), suggest it with the reason.
+4. Show the proposed split (files and message for each commit) and the branch, and wait for approval. Never commit before it.
 
 ## Message
 

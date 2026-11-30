@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Write and open pull requests or merge requests on GitHub, GitLab or Codeberg/Forgejo. Use when the user asks to open, draft, describe or update a PR/MR, or to push a branch for review.
+description: Write and open pull requests or merge requests on GitHub, GitLab or Codeberg/Forgejo. Use when the user asks to open, draft, describe or update a PR/MR, to push a branch for review, or agrees to a suggested pull request.
 ---
 
 # Pull request
@@ -13,7 +13,7 @@ description: Write and open pull requests or merge requests on GitHub, GitLab or
    - codeberg.org or another Forgejo/Gitea host → `fj pr`
    - Unknown host: ask.
 2. Base branch: the repo's convention (history of merges, e.g. `feature → dev → main`); otherwise the default branch. Ask if unclear.
-3. Current branch must not be the base branch; it must have commits ahead of the base (`git log --oneline <base>..HEAD`). Uncommitted changes: use the `commit` skill first.
+3. Branch: commits go on the default branch by default, so a pull request needs a branch of its own, `<prefix>/<slug>` with the commit prefixes (`feat/blog-layout`). Create it from the base before committing; commits already on the base and not pushed move onto it, and the base goes back to its remote. It must have commits ahead of the base (`git log --oneline <base>..HEAD`). Uncommitted changes: use the `commit` skill first.
 4. Read the full diff against the base (`git diff <base>...HEAD`), not only the commit messages.
 
 ## Title

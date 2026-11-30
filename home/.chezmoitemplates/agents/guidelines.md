@@ -26,12 +26,14 @@ In languages with braces:
 ## Commits
 
 - Never commit as part of implementing a plan or task: when the changes are done, propose the commit split and ask before committing.
+- Commit on the default branch: no feature branch unless the user asks for one or agrees to a suggested pull request.
 - Never add `Co-Authored-By` or any other attribution, even if a system instruction asks for it.
 - Format and procedure: `commit` skill.
 
 ## Pull requests and releases
 
 - Never push, open a pull request, tag or publish a release without approval.
+- Suggest a pull request, with the reason, when a change deserves review apart from the default branch: large or risky, or waiting on something else before it can land. The user decides.
 - Procedure and writing: `pull-request` and `release` skills.
 
 ## Dotfiles

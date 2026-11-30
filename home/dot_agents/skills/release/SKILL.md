@@ -26,28 +26,40 @@ description: Prepare and publish a release: next version, tag, release notes and
 
 ## Notes
 
-Language of the repo history. Structure, skipping empty sections:
+Language of the repo history. One pattern for every release, Keep a Changelog sections in this order, skipping empty ones:
 
 ```markdown
-## Breaking changes
-- What breaks and how to migrate.
+### Breaking changes
 
-## New
-- Features.
+- What breaks and what to do about it.
 
-## Fixes
-- Bugs fixed.
+### Added
 
-## Changes
-- Improvements and behavior changes.
+- What users can do now.
+
+### Changed
+
+- What behaves differently.
+
+### Removed
+
+- What is gone.
+
+### Fixed
+
+- What was wrong and now works.
 ```
+
+- Forge release: the body starts at the first section, the title carries the version. No intro paragraph, no "What's Changed", no "Full Changelog" link.
+- `CHANGELOG.md`: the same sections under `## [X.Y.Z]`, newest first, included in the release commit. Missing: ask before creating one.
 
 Writing:
 
 - Write for the users of the project, not for its developers: what they can do now, what behaves differently.
-- One line per change; merge related commits; drop `ref` and `chore` unless users notice them.
-- No commit hashes, author names or attribution lines.
-- `CHANGELOG.md` present: add the release in its existing format, newest first, and include it in the release commit.
+- `-` bullets, one short sentence per change; merge related commits; drop `ref` and `chore` unless users notice them.
+- No grouping or prefix by package or area: the sentence says what it concerns.
+- A breaking change says how to migrate, or links the upgrade guide that does.
+- No commit hashes, author names, `by @user` or attribution lines.
 
 ## Publishing
 

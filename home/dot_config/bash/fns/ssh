@@ -5,7 +5,27 @@ ssh-keyput() {
     return 1
   fi
 
-  ssh-copy-id -i "${2:-$HOME/.ssh/id_ed25519.pub}" "$1"
+  local pub=${2:-$HOME/.ssh/id_ed25519.pub}
+
+  if [[ -f ${pub%.pub} ]]; then
+    ssh-copy-id -i "$pub" "$1"
+    return
+  fi
+
+  # Private key only in the agent (bwu): ssh-copy-id refuses -i without the private file
+  # and its -f skips the "already installed" check, so do that check here
+  if ! ssh-add -T "$pub" &> /dev/null; then
+    echo "ssh-keyput: ${pub%.pub} missing and its key is not in the agent, run bwu" >&2
+    return 1
+  fi
+
+  # A public key passed to -i makes ssh sign with the matching agent key
+  if ssh -o BatchMode=yes -o ControlPath=none -o PreferredAuthentications=publickey -i "$pub" "$1" true &> /dev/null; then
+    echo "ssh-keyput: key already installed on $1"
+    return 0
+  fi
+
+  ssh-copy-id -f -i "$pub" "$1"
 }
 
 # Copy a file picked with fzf, newest first, to an scp destination

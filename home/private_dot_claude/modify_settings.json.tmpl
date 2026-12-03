@@ -11,7 +11,24 @@ jq '
     | .modelSettings = ((.modelSettings // {}) * {
         "claude-sonnet-5": {effortLevel: "medium"},
         "claude-opus-5": {effortLevel: "medium"},
-        "claude-opus-5-5": {effortLevel: "high"},
+        "claude-opus-5-5": {effortLevel: "medium"},
         "claude-sonnet-5-5": {effortLevel: "medium"}
     })
+    # Skill sincronizzate da claude.ai mai usate: spente per alleggerire il contesto
+    | .skillOverrides = ((.skillOverrides // {}) * {
+        "anthropic-skills:artifact-emulator": "off",
+        "anthropic-skills:built-in-browser": "off",
+        "anthropic-skills:computer-use": "off",
+        "anthropic-skills:deep-research": "off",
+        "anthropic-skills:docs": "off",
+        "anthropic-skills:docx": "off",
+        "anthropic-skills:google-workspace": "off",
+        "anthropic-skills:import-memory": "off",
+        "anthropic-skills:morning": "off",
+        "anthropic-skills:pptx": "off",
+        "anthropic-skills:skill-creator": "off",
+        "anthropic-skills:xlsx": "off"
+    })
+    # GitLab passa da glab: il plugin sincronizzato non serve
+    | .enabledPlugins = ((.enabledPlugins // {}) * {"gitlab@synced": false})
 ' <<<"$current"

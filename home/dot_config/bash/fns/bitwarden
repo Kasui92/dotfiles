@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Bitwarden CLI: SSH keys, GPG keys and passphrases
 if command -v bw &> /dev/null; then
   # Import the armored secret key $1 if missing from the keyring, then preset passphrase $2 on all its keygrips

@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Services tab from the project layout .zellij/services.kdl (git root, or the current dir)
 if [[ -n $ZELLIJ ]]; then
   zs() {

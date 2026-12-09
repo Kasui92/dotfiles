@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # History control
 shopt -s histappend
 HISTCONTROL=ignoreboth

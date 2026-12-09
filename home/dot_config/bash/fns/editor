@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Open the given files or directories, the current directory without arguments
 
 # VS Code

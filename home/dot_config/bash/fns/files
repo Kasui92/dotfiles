@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+md() { mkdir -p "$1" && cd "$1"; }
+
+# Disk usage of the first-level entries
+if command -v dust &> /dev/null; then
+  alias dupe='dust -d 1 -x -b'
+else
+  dupe() { du -h --max-depth=1 "${1:-.}" | sort -hs; }
+fi
+
+# Browser
+open() (
+  xdg-open "$@" > /dev/null 2>&1
+)
+
+# Compression
+compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
+alias decompress='tar -xzf'
+
+# Fuzzy file picker with preview
+if command -v fzf &> /dev/null; then
+  ff() { fzf --preview 'bat --style=numbers --color=always {}' "$@"; }
+fi

@@ -8,7 +8,7 @@
 {{ end -}}
 
 {{- if lookPath "zoxide" }}
-{{ output "zoxide" "init" "bash" | trim }}
+{{ output "zoxide" "init" "bash" "--cmd" "cd" | trim }}
 {{ end -}}
 
 {{- if lookPath "fzf" }}

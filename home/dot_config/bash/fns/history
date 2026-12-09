@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # History grep
 hs() (
   history | grep -i -- "$*"

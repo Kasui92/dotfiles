@@ -1,7 +1,12 @@
-source $HOME/.config/bash/envs
-source $HOME/.config/bash/shell
-source $HOME/.config/bash/aliases
-source $HOME/.config/bash/functions
-source $HOME/.config/bash/prompt
-source $HOME/.config/bash/init
-[[ $- == *i* ]] && bind -f $HOME/.config/bash/inputrc
+#!/usr/bin/env bash
+for f in "$HOME"/.config/bash/env/*; do
+  source "$f"
+done
+source "$HOME/.config/bash/shell"
+for f in "$HOME"/.config/bash/als/* "$HOME"/.config/bash/fns/*; do
+  source "$f"
+done
+unset f
+source "$HOME/.config/bash/prompt"
+source "$HOME/.config/bash/init"
+bind -f "$HOME/.config/bash/inputrc"

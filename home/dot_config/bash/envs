@@ -1,1 +1,0 @@
-for e in $HOME/.config/bash/env/*; do source "$e"; done

@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # SSH key management
 ssh-keyput() {
   if (( $# < 1 || $# > 2 )); then
@@ -27,16 +28,3 @@ ssh-keyput() {
 
   ssh-copy-id -f -i "$pub" "$1"
 }
-
-# Copy a file picked with fzf, newest first, to an scp destination
-if command -v fzf &> /dev/null; then
-  sff() {
-    if (( $# == 0 )); then
-      echo "Usage: sff <destination> (e.g. sff host:/tmp/)"
-      return 1
-    fi
-
-    local file
-    file=$(find . -type f -printf '%T@\t%p\n' | sort -rn | cut -f2- | ff) && [[ -n $file ]] && scp "$file" "$1"
-  }
-fi

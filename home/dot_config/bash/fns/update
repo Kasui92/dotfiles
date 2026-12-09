@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Update system function
 update-system() {
   if ! command -v apt-get &> /dev/null; then

@@ -1,2 +1,3 @@
+#!/usr/bin/env bash
 # GPG TTY for pinentry
 export GPG_TTY=$(tty)

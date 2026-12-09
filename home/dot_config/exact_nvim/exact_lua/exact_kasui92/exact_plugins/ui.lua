@@ -133,8 +133,8 @@ miniclue.setup({
   window = { delay = 300, config = { width = "auto" } },
 })
 
--- Colors behind #hex, rgb(), hsl(), CSS variables and Tailwind classes, in any file
-vim.lsp.document_color.enable(false)
+-- Color backgrounds: LSP document colors, plus hex, rgb(), hsl() and CSS variables in any file
+vim.lsp.document_color.enable(true, nil, { style = "background" })
 require("nvim-highlight-colors").setup({
   render = "background",
   enable_hex = true,

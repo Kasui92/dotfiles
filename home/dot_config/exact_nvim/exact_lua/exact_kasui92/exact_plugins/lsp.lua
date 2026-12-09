@@ -61,9 +61,17 @@ vim.lsp.config("tailwindcss", {
   end, vim.lsp.config.tailwindcss.filetypes),
 })
 
--- Each diagnostic shows the tool and rule that raised it
+-- Each diagnostic shows the tool and rule that raised it; jumps (]d [d) open its float
 vim.diagnostic.config({
   severity_sort = true,
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if not diagnostic then
+        return
+      end
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
+  },
   float = { source = true },
   signs = {
     text = {

@@ -36,7 +36,7 @@ map("n", "<leader>yp", Kasui92.editor.yank_absolute_path, { desc = "󰉋 Absolut
 map("x", "<leader>yc", Kasui92.editor.yank_code_block, { desc = "󰅴 As code block" })
 
 map("n", "<C-j>", function()
-  vim.diagnostic.jump({ count = 1, float = true })
+  vim.diagnostic.jump({ count = 1 })
 end, { desc = "Next diagnostic" })
 
 map("n", "<leader>uf", function()

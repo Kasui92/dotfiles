@@ -59,8 +59,5 @@ opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldtext = ""
 opt.foldlevel = 99
 
--- .env, .env.local, sample.env and similar as shell
-vim.filetype.add({
-  filename = { [".env"] = "sh" },
-  pattern = { [".*%.env"] = "sh", [".*/%.env%.[%w_-]+"] = { "sh", { priority = 10 } } },
-})
+-- .env files (native "env" filetype) highlighted with the bash parser
+vim.treesitter.language.register("bash", "env")

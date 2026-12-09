@@ -204,19 +204,3 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     bmap("<leader>nc", "PackageInfoChangeVersion", "󰓹 Change version")
   end,
 })
-
--- Zellij
-if vim.env.ZELLIJ then
-  map("n", "<leader>z", function()
-    Kasui92.zellij.float(Kasui92.root())
-  end, { desc = "󱂬 Zellij float (root)" })
-  map("n", "<leader>Z", function()
-    Kasui92.zellij.float(vim.fn.getcwd())
-  end, { desc = "󱂬 Zellij float (cwd)" })
-end
-
--- Alt hjkl navigate in insert mode too; visual keeps moving lines
-map({ "n", "i" }, "<A-h>", "<cmd>ZellijNavigateLeftTab<cr>", { desc = "Navigate left or tab" })
-map({ "n", "i" }, "<A-j>", "<cmd>ZellijNavigateDown<cr>", { desc = "Navigate down" })
-map({ "n", "i" }, "<A-k>", "<cmd>ZellijNavigateUp<cr>", { desc = "Navigate up" })
-map({ "n", "i" }, "<A-l>", "<cmd>ZellijNavigateRightTab<cr>", { desc = "Navigate right or tab" })

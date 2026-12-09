@@ -52,7 +52,6 @@ vim.pack.add({
   gh("b0o/SchemaStore.nvim"),
   -- Util
   gh("stevearc/oil.nvim"),
-  gh("swaits/zellij-nav.nvim"),
   gh("coder/claudecode.nvim"),
   gh("alker0/chezmoi.vim"),
   gh("MunifTanjim/nui.nvim"),

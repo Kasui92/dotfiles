@@ -51,9 +51,6 @@ vim.api.nvim_create_autocmd("WinClosed", {
   end,
 })
 
--- Alt hjkl across nvim splits and zellij panes
-require("zellij-nav").setup({})
-
 -- :ClaudeCode opens claude in a float at the project root
 require("claudecode").setup({
   log_level = "warn",

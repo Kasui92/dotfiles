@@ -20,14 +20,20 @@ end, { expr = true, desc = "Escape and clear hlsearch" })
 map("x", "<", "<gv", { desc = "Indent left" })
 map("x", ">", ">gv", { desc = "Indent right" })
 
--- Alt j/k move the selection; in normal and insert mode they navigate zellij panes
-map("x", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move selection down" })
-map("x", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move selection up" })
+-- Move lines (unimpaired), with a count
+map("n", "]e", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "󰜮 Move line down" })
+map("n", "[e", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "󰜷 Move line up" })
+map("x", "]e", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "󰜮 Move selection down" })
+map("x", "[e", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "󰜷 Move selection up" })
 
 map("n", "ss", "<cmd>split<cr>", { desc = "Split below" })
 map("n", "sv", "<cmd>vsplit<cr>", { desc = "Split right" })
+map("n", "sh", "<C-w>h", { desc = "Window left" })
+map("n", "sj", "<C-w>j", { desc = "Window down" })
+map("n", "sk", "<C-w>k", { desc = "Window up" })
+map("n", "sl", "<C-w>l", { desc = "Window right" })
 
--- Tabpage keys with the same letters as the zellij Alt tab keys; {n}gt goes to tab n
+-- Tabpages; {n}gt goes to tab n
 map("n", "<leader><tab>t", "<cmd>tabnew<cr>", { desc = "󰝜 New tab" })
 map("n", "<leader><tab>x", "<cmd>tabclose<cr>", { desc = "󰭌 Close tab" })
 

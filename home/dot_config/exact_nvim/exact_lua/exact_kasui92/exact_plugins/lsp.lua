@@ -18,7 +18,6 @@ require("mason-tool-installer").setup({
     "vtsls",
     "yaml-language-server",
     -- Formatters and linters
-    "hadolint",
     "oxfmt",
     "prettier",
     "shellcheck",
@@ -36,7 +35,7 @@ vim.lsp.config("*", {
 })
 
 -- Native tsc LSP in TypeScript 7 projects, vtsls in older ones.
--- tsc's cmd and root_dir share the binary cache of one load of its config file.
+-- tsc keeps its config's cmd, which shares a binary cache with root_dir.
 local vtsls = vim.lsp.config.vtsls
 local tsc = vim.lsp.config.tsc
 vim.lsp.config("vtsls", {
@@ -95,15 +94,7 @@ vim.diagnostic.config({
   },
 })
 
-vim.api.nvim_create_autocmd("LspAttach", {
-  group = vim.api.nvim_create_augroup("kasui92_lsp_attach", { clear = true }),
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client and client:supports_method("textDocument/inlayHint") then
-      vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
-    end
-  end,
-})
+vim.lsp.inlay_hint.enable(true)
 
 vim.lsp.enable({
   "vtsls",

@@ -9,43 +9,35 @@ map("n", "sF", function()
 end, { desc = "Oil (project root)" })
 
 -- Pickers
-map("n", ";f", Snacks.picker.files, { desc = "Find files" })
-map("n", ";r", Snacks.picker.grep, { desc = "Live grep" })
-map({ "n", "x" }, ";w", Snacks.picker.grep_word, { desc = "Grep word or selection" })
-map("n", ";;", Snacks.picker.resume, { desc = "Resume picker" })
-map("n", ";e", Snacks.picker.diagnostics, { desc = "Diagnostics" })
-map("n", ";s", Snacks.picker.lsp_symbols, { desc = "Symbols" })
-map("n", ";S", Snacks.picker.lsp_workspace_symbols, { desc = "Workspace symbols" })
-map("n", ";c", Snacks.picker.lsp_incoming_calls, { desc = "Incoming calls" })
-map("n", ";n", Snacks.picker.notifications, { desc = "Notifications" })
-map("n", ";k", Snacks.picker.keymaps, { desc = "Keymaps" })
-map("n", ";h", Snacks.picker.git_diff, { desc = "Git diff (hunks)" })
+map("n", ";f", Snacks.picker.files, { desc = "󰈞 Find files" })
+map("n", ";r", Snacks.picker.grep, { desc = "󰍉 Live grep" })
+map({ "n", "x" }, ";w", Snacks.picker.grep_word, { desc = "󰍉 Grep word or selection" })
+map("n", ";;", Snacks.picker.resume, { desc = "󰋚 Resume picker" })
+map("n", ";e", Snacks.picker.diagnostics, { desc = " Diagnostics" })
+map("n", ";s", Snacks.picker.lsp_symbols, { desc = "󰊕 Symbols" })
+map("n", ";S", Snacks.picker.lsp_workspace_symbols, { desc = "󰊕 Workspace symbols" })
+map("n", ";c", Snacks.picker.lsp_incoming_calls, { desc = "󰌹 Incoming calls" })
+map("n", ";n", Snacks.picker.notifications, { desc = "󰂚 Notifications" })
+map("n", ";k", Snacks.picker.keymaps, { desc = "󰌌 Keymaps" })
+map("n", ";h", Snacks.picker.git_diff, { desc = "󰊢 Git diff (hunks)" })
 map("n", ";t", function()
   Snacks.picker.todo_comments()
-end, { desc = "Todo comments" })
+end, { desc = "󰝖 Todo comments" })
 map("n", ";R", function()
   require("grug-far").open()
-end, { desc = "Search and replace" })
+end, { desc = "󰛔 Search and replace" })
 map("x", ";R", function()
   require("grug-far").with_visual_selection()
-end, { desc = "Search and replace selection" })
-map("n", ";b", function()
-  require("grug-far").open({
-    prefills = { search = vim.fn.expand("<cword>"), paths = vim.fn.expand("%"):gsub(" ", "\\ ") },
-  })
-end, { desc = "Search and replace in buffer" })
-map("x", ";b", function()
-  require("grug-far").with_visual_selection({ prefills = { paths = vim.fn.expand("%"):gsub(" ", "\\ ") } })
-end, { desc = "Search and replace selection in buffer" })
+end, { desc = "󰛔 Search and replace selection" })
 map("n", "]t", function()
   require("todo-comments").jump_next()
 end, { desc = "󰝖 Next todo comment" })
 map("n", "[t", function()
   require("todo-comments").jump_prev()
 end, { desc = "󰝖 Prev todo comment" })
-map("n", ";g", Kasui92.lazygit.open, { desc = "Lazygit" })
+map("n", ";g", Kasui92.lazygit.open, { desc = "󰊢 Lazygit" })
 
--- Buffers; jumps to the window already showing the buffer, in any tab
+-- Buffers: jump to a window already showing it, in any tab
 map("n", "\\\\", function()
   Snacks.picker.buffers({
     confirm = function(picker, item)
@@ -54,16 +46,12 @@ map("n", "\\\\", function()
         return
       end
       vim.schedule(function()
-        for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
-          for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
-            if vim.api.nvim_win_get_buf(win) == item.buf then
-              vim.api.nvim_set_current_tabpage(tab)
-              vim.api.nvim_set_current_win(win)
-              return
-            end
-          end
+        local win = vim.fn.win_findbuf(item.buf)[1]
+        if win then
+          vim.api.nvim_set_current_win(win)
+        else
+          vim.api.nvim_set_current_buf(item.buf)
         end
-        vim.api.nvim_set_current_buf(item.buf)
       end)
     end,
   })
@@ -76,7 +64,7 @@ map("n", "[[", function()
   Snacks.words.jump(-vim.v.count1)
 end, { desc = "󰌹 Prev reference" })
 
--- LSP; the native gr* keys give way to gr
+-- LSP; native gr* keys removed so gr does not wait
 for _, lhs in ipairs({ "grn", "grr", "gri", "gra", "grt", "grx" }) do
   pcall(vim.keymap.del, { "n", "x" }, lhs)
 end
@@ -121,12 +109,11 @@ end, { desc = "󰐕 Add missing imports" })
 map("n", "<leader>cD", function()
   vim.lsp.buf.code_action({ apply = true, context = { only = { "source.fixAll.ts" }, diagnostics = {} } })
 end, { desc = "󰁨 Fix all diagnostics" })
-map({ "n", "x" }, "<leader>f", function()
+map({ "n", "x" }, "<leader>cf", function()
   require("conform").format()
 end, { desc = "󰉼 Format" })
 
--- Git; gh gH apply/reset come from mini.diff
--- ]c [c: mini.diff hunks, native change jumps in diff mode
+-- Git; mini.diff adds gh (stage) and gH (reset) hunks. ]c [c: hunks, native change jumps in diff mode
 for lhs, dir in pairs({ ["]c"] = "next", ["[c"] = "prev" }) do
   map({ "n", "x" }, lhs, function()
     return vim.wo.diff and lhs or ("<Cmd>lua MiniDiff.goto_hunk('%s')<CR>"):format(dir)
@@ -152,14 +139,10 @@ map("n", "<leader>gs", function()
     gs.reset_buffer_index()
   end
 end, { desc = "󰐗 Stage/unstage buffer" })
-map("n", "<leader>gh", function()
-  require("gitsigns").stage_hunk()
-end, { desc = "󰐗 Stage/unstage hunk" })
 map("n", "<leader>dv", "<cmd>CodeDiff<cr>", { desc = "󱒒 Changes" })
 map("n", "<leader>dh", "<cmd>CodeDiff history %<cr>", { desc = "󰋚 File history" })
 map("n", "<leader>dH", "<cmd>CodeDiff history<cr>", { desc = "󰋚 Repo history" })
 
-map("n", "<leader>j", Kasui92.editor.open_package_json, { desc = "󰛷 package.json" })
 map("n", "<leader>bd", Kasui92.editor.delete_hidden_buffers, { desc = "󰆴 Delete hidden buffers" })
 
 -- Sessions (persistence)
@@ -174,6 +157,17 @@ map("n", "<leader>qd", function()
 end, { desc = "󰜺 Don't save on exit" })
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "󰩈 Quit all" })
 
+-- Markdown rendering, in file buffers only (LSP floats are markdown too)
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("kasui92_markdown_keys", { clear = true }),
+  pattern = "markdown",
+  callback = function(ev)
+    if vim.bo[ev.buf].buftype == "" then
+      map("n", "<leader>um", "<cmd>RenderMarkdown buf_toggle<cr>", { buffer = ev.buf, desc = "󰍔 Markdown render" })
+    end
+  end,
+})
+
 -- Claude, through the claudecode.nvim server
 map("n", "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", { desc = "󰐕 Add buffer" })
 map("x", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "󰒊 Send selection" })
@@ -187,7 +181,8 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- package.json dependencies
+-- npm: package.json of the project, its dependencies inside it
+map("n", "<leader>nj", Kasui92.editor.open_package_json, { desc = "󰛷 package.json" })
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
   group = vim.api.nvim_create_augroup("kasui92_package_info", { clear = true }),
   pattern = "package.json",
@@ -195,7 +190,6 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     local function bmap(lhs, cmd, desc)
       map("n", lhs, "<cmd>" .. cmd .. "<cr>", { buffer = ev.buf, desc = desc })
     end
-    vim.b[ev.buf].miniclue_config = { clues = { { mode = "n", keys = "<Leader>n", desc = "󰛷 npm" } } }
     bmap("<leader>nt", "PackageInfoToggle", "󰔡 Toggle versions")
     bmap("<leader>nr", "PackageInfoShowForce", "󰑐 Refresh versions")
     bmap("<leader>nu", "PackageInfoUpdate", "󰚰 Update dependency")

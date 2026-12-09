@@ -17,7 +17,7 @@ opt.winborder = "rounded"
 opt.pumheight = 10
 opt.fillchars = { foldopen = "\u{f078}", foldclose = "\u{f054}", fold = " ", foldsep = " ", diff = "╱", eob = " " }
 
--- Tabpages are listed in lualine, at the bottom, away from the zjstatus tabs
+-- Tabpages are shown in lualine
 opt.showtabline = 0
 
 -- Editing

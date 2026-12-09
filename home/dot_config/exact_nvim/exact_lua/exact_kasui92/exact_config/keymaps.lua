@@ -12,10 +12,7 @@ map("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Comment li
 
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 vim.api.nvim_create_user_command("W", Kasui92.format.write_unformatted, { desc = "Save without formatting" })
-map({ "i", "n", "s" }, "<esc>", function()
-  vim.cmd("nohlsearch")
-  return "<esc>"
-end, { expr = true, desc = "Escape and clear hlsearch" })
+map("n", "<esc>", "<cmd>nohlsearch<cr><esc>", { desc = "Escape and clear hlsearch" })
 
 map("x", "<", "<gv", { desc = "Indent left" })
 map("x", ">", ">gv", { desc = "Indent right" })

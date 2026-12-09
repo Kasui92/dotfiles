@@ -2,8 +2,8 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("kasui92_" .. name, { clear = true })
 end
 
--- Reload files changed on disk by other programs
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+-- Reload files changed from a terminal (lazygit, shells)
+vim.api.nvim_create_autocmd({ "TermClose", "TermLeave" }, {
   group = augroup("checktime"),
   callback = function()
     if vim.o.buftype ~= "nofile" then
@@ -24,10 +24,10 @@ if arg_dir and vim.fn.isdirectory(arg_dir) == 1 then
   })
 end
 
--- q closes help, man, quickfix and similar buffers
+-- q closes help, quickfix and gitsigns blame
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
-  pattern = { "help", "man", "qf", "checkhealth", "gitsigns-blame" },
+  pattern = { "help", "qf", "gitsigns-blame" },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     vim.keymap.set("n", "q", function()

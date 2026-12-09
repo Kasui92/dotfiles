@@ -1,10 +1,8 @@
--- Edit the filesystem as a buffer; also opens on `nvim <dir>`
+-- Also opens on `nvim <dir>`
 require("oil").setup({
   columns = { "icon" },
   keymaps = {
-    ["h"] = { "actions.parent", mode = "n" },
-    ["l"] = { "actions.select", mode = "n" },
-    -- Ctrl s saves through the global map; Ctrl v opens in a vsplit like the pickers
+    -- Ctrl s saves; Ctrl v opens a vsplit like the pickers
     ["<C-s>"] = false,
     ["<C-v>"] = { "actions.select", opts = { vertical = true } },
     -- No-op when oil is the only buffer
@@ -25,7 +23,7 @@ require("oil").setup({
   },
   view_options = {
     show_hidden = true,
-    -- No parent entry: h or - go up
+    -- No ".." entry: - goes up
     is_always_hidden = function(name)
       return name == ".."
     end,
@@ -73,5 +71,4 @@ require("claudecode").setup({
   },
 })
 
--- Latest dependency versions as virtual text in package.json
 require("package-info").setup()

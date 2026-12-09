@@ -13,7 +13,6 @@ require("blink.cmp").setup({
     menu = { draw = { treesitter = { "lsp" } } },
     documentation = { auto_show = true, auto_show_delay_ms = 200 },
   },
-  -- Function signature while typing the arguments
   signature = { enabled = true },
   cmdline = {
     keymap = { preset = "cmdline", ["<Right>"] = false, ["<Left>"] = false },
@@ -39,10 +38,8 @@ require("template-string").setup({
 -- gc with the comment syntax of the language at the cursor (JSX, Astro, Vue)
 require("ts-comments").setup()
 
--- TODO, FIXME, HACK, NOTE... highlighted and searchable
 require("todo-comments").setup()
 
--- Project-wide search and replace with preview
 require("grug-far").setup({ headerMaxWidth = 80 })
 
 -- ys/cs/ds add, change or delete quotes, brackets and tags around text
@@ -67,7 +64,7 @@ ai.setup({
 -- Session per cwd, saved on exit
 require("persistence").setup()
 
--- Change signs and overlay; ]c [c are in keymaps.lua; gitsigns keeps blame and stage
+-- mini.diff for signs and hunks, gitsigns only for blame and stage
 require("mini.diff").setup({ mappings = { goto_next = "", goto_prev = "" } })
 require("gitsigns").setup({ signcolumn = false })
 
@@ -117,14 +114,5 @@ require("conform").setup({
     if Kasui92.format.enabled(bufnr) then
       return { timeout_ms = 3000 }
     end
-  end,
-})
-
-local lint = require("lint")
-lint.linters_by_ft = { dockerfile = { "hadolint" } }
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
-  group = vim.api.nvim_create_augroup("kasui92_lint", { clear = true }),
-  callback = function()
-    lint.try_lint()
   end,
 })

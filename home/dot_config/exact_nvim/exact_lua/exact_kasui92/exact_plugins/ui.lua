@@ -1,7 +1,7 @@
 require("rose-pine").setup({
   styles = { transparency = true },
   highlight_groups = {
-    -- lualine tabs: the current one stands out like the active zjstatus tab
+    -- lualine tabs
     LualineTabActive = { fg = "iris", bold = true },
     LualineTabInactive = { fg = "muted" },
     -- package-info.nvim virtual text
@@ -15,7 +15,7 @@ vim.cmd.colorscheme("rose-pine")
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
--- Cmdline and messages in floating windows, with cmdheight = 0; ui2 is an experimental core module
+-- Cmdline and messages in floating windows (cmdheight = 0); ui2 is experimental
 local ok, err = pcall(function()
   require("vim._core.ui2").enable({
     msg = {
@@ -29,7 +29,6 @@ if not ok then
 end
 
 require("snacks").setup({
-  -- Big files without treesitter, LSP and other heavy features
   bigfile = { enabled = true },
   indent = { enabled = true },
   input = { enabled = true },
@@ -42,7 +41,7 @@ require("snacks").setup({
       files = { hidden = true },
       grep = { hidden = true },
     },
-    -- Toggles moved off the keys zellij binds (Alt h/f/p/r, Ctrl g)
+    -- Toggles off the Alt keys and Ctrl g that zellij binds
     win = {
       input = {
         keys = {
@@ -91,9 +90,8 @@ require("snacks").setup({
   },
 })
 
--- Menus for <Leader> and ; (pickers): they wait for the next key, the window shows after delay.
--- ; alone (repeat f/t) runs with ; <CR>
--- Actions take their icon from the mapping desc, which wins over clue desc; groups get it here.
+-- Menus on the next key; ; alone (repeat f/t) is ; <CR>.
+-- Group icons here, action icons in the mapping desc (it wins over the clue desc).
 local miniclue = require("mini.clue")
 miniclue.setup({
   triggers = {
@@ -121,6 +119,7 @@ miniclue.setup({
     { mode = "n", keys = "<Leader>b", desc = "󰈔 Buffers" },
     { mode = { "n", "x" }, keys = "<Leader>c", desc = "󰅩 Code" },
     { mode = "n", keys = "<Leader>d", desc = "󰢪 CodeDiff" },
+    { mode = "n", keys = "<Leader>n", desc = "󰛷 npm" },
     { mode = { "n", "x" }, keys = "<Leader>g", desc = "󰊢 Git" },
     { mode = "n", keys = "<Leader>q", desc = "󰆓 Session" },
     { mode = "n", keys = "<Leader>u", desc = "󰔡 Toggles" },
@@ -145,8 +144,8 @@ require("nvim-highlight-colors").setup({
   enable_tailwind = true,
 })
 
--- Status line on the terminal background: the mode keeps its color as bold text, no blocks.
--- A function, so lualine rebuilds it with the current rose-pine variant on ColorScheme.
+-- Status line on the terminal background, mode as bold colored text.
+-- A function, so lualine rebuilds it for the current rose-pine variant.
 local function text_theme()
   local p = require("rose-pine.palette")
 
@@ -178,11 +177,11 @@ require("lualine").setup({
   sections = {
     lualine_a = { "mode" },
     lualine_b = { "branch" },
-    -- Tabpages in place of the file name: the current tab shows the file being edited
+    -- Tabpages in place of the file name
     lualine_c = {
       {
         "tabs",
-        mode = 2, -- index and name, like the zjstatus tabs
+        mode = 2, -- index and name
         max_length = function()
           return math.floor(vim.o.columns / 2)
         end,
@@ -197,7 +196,6 @@ require("lualine").setup({
     lualine_x = {
       {
         "diff",
-        -- Counts of the mini.diff signs
         source = function()
           local s = vim.b.minidiff_summary
           return s and { added = s.add, modified = s.change, removed = s.delete }

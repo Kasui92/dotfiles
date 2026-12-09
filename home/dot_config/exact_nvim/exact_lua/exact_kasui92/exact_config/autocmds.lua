@@ -2,7 +2,7 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("kasui92_" .. name, { clear = true })
 end
 
--- Reload files changed on disk, e.g. by claude in another pane
+-- Reload files changed on disk by other programs
 vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   group = augroup("checktime"),
   callback = function()

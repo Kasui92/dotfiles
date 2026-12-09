@@ -15,9 +15,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
--- chezmoi.vim reads these when loaded
+-- Read by chezmoi.vim when it loads
 vim.g["chezmoi#use_tmp_buffer"] = 1
-vim.g["chezmoi#source_dir_path"] = vim.env.HOME .. "/.local/share/chezmoi/home"
 
 vim.pack.add({
   -- UI

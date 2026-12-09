@@ -24,28 +24,6 @@
     "body": ["> [!CAUTION]", "> ${1}"],
     "description": "GitHub alert: caution"
   },
-  "Code tabs": {
-    "prefix": "codetabs",
-    "body": [
-      ":::code-tabs",
-      "",
-      "```${1:bash} ${2:npm}",
-      "${3}",
-      "```",
-      "",
-      "```${4:bash} ${5:pnpm}",
-      "${6}",
-      "```",
-      "",
-      ":::"
-    ],
-    "description": "jaamd code tabs: the meta after the language is the tab label"
-  },
-  "Table of contents": {
-    "prefix": "toc",
-    "body": [":::toc[${1:On this page}]", "", "- [${2}](#${3})", "", ":::"],
-    "description": "jaamd table of contents"
-  },
   "Frontmatter": {
     "prefix": "fm",
     "body": ["---", "title: ${1}", "description: ${2}", "draft: false", "---", "", "$0"],

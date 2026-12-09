@@ -126,7 +126,7 @@ map({ "n", "x" }, "<leader>f", function()
 end, { desc = "󰉼 Format" })
 
 -- Git; gh gH apply/reset come from mini.diff
--- ]c [c: mini.diff hunks, native change jumps in diff mode (nvim -d, chezmoi merge)
+-- ]c [c: mini.diff hunks, native change jumps in diff mode
 for lhs, dir in pairs({ ["]c"] = "next", ["[c"] = "prev" }) do
   map({ "n", "x" }, lhs, function()
     return vim.wo.diff and lhs or ("<Cmd>lua MiniDiff.goto_hunk('%s')<CR>"):format(dir)
@@ -174,15 +174,7 @@ map("n", "<leader>qd", function()
 end, { desc = "󰜺 Don't save on exit" })
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "󰩈 Quit all" })
 
--- Claude
-local function claude(args)
-  return function()
-    Kasui92.zellij.claude(args)
-  end
-end
-map("n", "<leader>ac", claude(), { desc = "󰚩 Open (zellij float)" })
-map("n", "<leader>ar", claude({ "--resume" }), { desc = "󰑐 Resume" })
-map("n", "<leader>aC", claude({ "--continue" }), { desc = "󰑐 Continue" })
+-- Claude, through the claudecode.nvim server
 map("n", "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", { desc = "󰐕 Add buffer" })
 map("x", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "󰒊 Send selection" })
 map("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "󰄬 Accept diff" })

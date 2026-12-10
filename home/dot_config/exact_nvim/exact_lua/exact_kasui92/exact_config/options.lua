@@ -1,6 +1,9 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+-- oil opens directories: no builtin dir listing alongside it
+vim.g.loaded_nvim_dir_plugin = 1
+
 local opt = vim.opt
 
 -- UI

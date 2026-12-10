@@ -19,8 +19,13 @@ MiniIcons.mock_nvim_web_devicons()
 local ok, err = pcall(function()
   require("vim._core.ui2").enable({
     msg = {
-      target = "msg",
-      targets = { list_cmd = "pager", verbose = "pager", shell_out = "pager", shell_err = "pager" },
+      targets = {
+        default = "msg",
+        list_cmd = "pager",
+        verbose = "pager",
+        shell_out = "pager",
+        shell_err = "pager",
+      },
     },
   })
 end)

@@ -2,16 +2,6 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("kasui92_" .. name, { clear = true })
 end
 
--- Reload files changed from a terminal (lazygit, shells)
-vim.api.nvim_create_autocmd({ "TermClose", "TermLeave" }, {
-  group = augroup("checktime"),
-  callback = function()
-    if vim.o.buftype ~= "nofile" then
-      vim.cmd("checktime")
-    end
-  end,
-})
-
 -- Cd into the directory given as the only argument
 local arg_dir = vim.fn.argc() == 1 and vim.fn.fnamemodify(vim.fn.argv(0), ":p")
 if arg_dir and vim.fn.isdirectory(arg_dir) == 1 then
@@ -41,7 +31,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

@@ -30,8 +30,10 @@ map("n", "sj", "<C-w>j", { desc = "Window down" })
 map("n", "sk", "<C-w>k", { desc = "Window up" })
 map("n", "sl", "<C-w>l", { desc = "Window right" })
 
--- Tabpages; {n}gt goes to tab n
-map("n", "<leader><tab>t", "<cmd>tabnew<cr>", { desc = "󰝜 New tab" })
+-- Tabpages; {n}gt goes to tab n. Divergence: te opens oil on the cwd, not an empty tab
+map("n", "te", "<cmd>tabedit .<cr>", { desc = "󰝜 New tab" })
+map("n", "<tab>", "<cmd>tabnext<cr>", { desc = "Next tab" })
+map("n", "<s-tab>", "<cmd>tabprevious<cr>", { desc = "Prev tab" })
 map("n", "<leader><tab>x", "<cmd>tabclose<cr>", { desc = "󰭌 Close tab" })
 
 map("n", "<leader>yf", Kasui92.editor.yank_relative_path, { desc = "󰈔 Relative path:line" })

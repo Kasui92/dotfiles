@@ -20,8 +20,7 @@ function M.yank_code_block()
     first, last = last, first
   end
   local file = vim.api.nvim_buf_get_name(0)
-  local root = Kasui92.root()
-  local rel = file:sub(1, #root + 1) == root .. "/" and file:sub(#root + 2) or vim.fn.fnamemodify(file, ":.")
+  local rel = vim.fs.relpath(Kasui92.root(), file) or vim.fn.fnamemodify(file, ":.")
   local lines = vim.api.nvim_buf_get_lines(0, first - 1, last, false)
   table.insert(lines, 1, ("```%s filename=%q line=%d"):format(vim.bo.filetype, rel, first))
   table.insert(lines, "```")

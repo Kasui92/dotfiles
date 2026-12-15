@@ -41,7 +41,6 @@ opt.ignorecase = true
 opt.smartcase = true
 -- Without the default -uu, so :grep skips ignored and hidden files
 opt.grepprg = "rg --vimgrep"
-opt.wildmode = "longest:full,full"
 
 -- Files
 opt.undofile = true

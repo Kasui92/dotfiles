@@ -24,6 +24,12 @@ hotkey-overlay {
 
 prefer-no-csd
 
+// niri and XWayland apps take the cursor from here, not from gsettings
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+}
+
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 debug {

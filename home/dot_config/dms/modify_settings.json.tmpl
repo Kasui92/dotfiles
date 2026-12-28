@@ -21,6 +21,8 @@ jq --arg theme {{ printf "%s/.config/dms/themes/rosePine/theme.json" .chezmoi.ho
     | .currentThemeCategory = "registry"
     | .customThemeFile = $theme
     | .registryThemeVariants.rosePine = "rosePine"
+    | .iconThemeDark = "Adwaita"
+    | .iconFolderRecolor = true
     | .radiusStrength = 20
     | .niriLayoutGapsOverride = 8
     # Window radius follows radiusStrength

@@ -1,18 +1,31 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
+{{- if eq .chezmoi.osRelease.name "Scirocco" }}
+    "type": "file",
+    "source": "{{ .chezmoi.homeDir }}/.config/fastfetch/scirocco-small.txt",
+{{- else }}
     "type": "small",
+{{- end }}
     "padding": {
       "top": 3,
       "left": 4,
       "right": 8,
     },
+{{- if eq .chezmoi.osRelease.name "Scirocco" }}
+    "color": {
+      "1": "magenta",
+      "2": "cyan",
+      "3": "red",
+    },
+{{- else }}
     "color": {
       "1": "blue",
       "2": "cyan",
       "3": "green",
       "4": "yellow",
     },
+{{- end }}
   },
   "display": {
     "bar": {

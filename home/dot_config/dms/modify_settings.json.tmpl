@@ -132,7 +132,15 @@ jq --arg theme {{ printf "%s/.config/dms/themes/rosePine/theme.json" .chezmoi.ho
         rightWidgets: ([
             {id: "systemTray", enabled: true},
             {id: "cpuUsage", enabled: true},
-            {id: "memUsage", enabled: true}
+            {id: "memUsage", enabled: true},
+            {
+                id: "sysmon",
+                enabled: true,
+                metrics: [
+                    {device: "cpu", vals: ["usage"], graph: false, on: true},
+                    {device: "memory", vals: ["used"], graph: false, on: true}
+                ]
+            }
         ] +(if $multiLayout then [{
             id: "keyboard_layout_name",
             enabled: true,

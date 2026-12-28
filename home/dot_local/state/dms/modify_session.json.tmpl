@@ -5,8 +5,8 @@ set -euo pipefail
 current=$(cat)
 [[ -n $current ]] || current='{}'
 
-jq --arg light {{ printf "%s/Pictures/Wallpapers/rose-pine.jpg" .chezmoi.homeDir | quote }} \
-    --arg dark {{ printf "%s/Pictures/Wallpapers/rose-pine-dark.jpg" .chezmoi.homeDir | quote }} '
+jq --arg light {{ printf "%s/Pictures/Wallpapers/scirocco-torre-pali-iris-dawn.png" .chezmoi.homeDir | quote }} \
+    --arg dark {{ printf "%s/Pictures/Wallpapers/scirocco-torre-pali-iris-dark.png" .chezmoi.homeDir | quote }} '
     .showConfigReloadToast = false
     | .perModeWallpaper = true
     | .wallpaperPathLight = $light

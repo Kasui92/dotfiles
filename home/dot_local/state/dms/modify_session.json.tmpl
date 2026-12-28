@@ -20,7 +20,11 @@ jq --arg light {{ printf "%s/Pictures/Wallpapers/scirocco-torre-pali-iris-dawn.p
         "im-config",
         "org.freedesktop.IBus.Setup",
         "org.gnome.Ptyxis",
-        "info"
+        "info",
+        "qt6ct",
+        "vim",
+        "foot-server",
+        "footclient"
     ]
     | .hiddenTrayIds = ["unattended-upgrade", "software-update-available"]
 ' <<<"$current" | head -c -1

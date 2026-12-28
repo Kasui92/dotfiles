@@ -20,6 +20,7 @@
 
 {{ if not (lookPath "dms") }}
 .config/dms
+.config/gtk-4.0
 .config/matugen
 .config/systemd/user/dms.service.d
 .local/state/dms

@@ -10,7 +10,6 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
     geometry-corner-radius 6
     clip-to-geometry true
@@ -62,13 +61,6 @@ window-rule {
     match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"
     open-focused false
-}
-
-window-rule {
-    match app-id="Alacritty"
-    match app-id="foot"
-    match app-id="zen"
-    draw-border-with-background false
 }
 
 window-rule {

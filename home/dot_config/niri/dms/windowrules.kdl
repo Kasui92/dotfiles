@@ -1,12 +1,6 @@
 // DMS Window Rules - Managed by Dux Modular Shell
 // Do not edit manually - changes may be overwritten
 
-// @id=dms_rule_0 @name=
-window-rule {
-    match app-id="^com.danklinux.dms$"
-    open-floating true
-}
-
 // @id=dms-floating-windows @name=DMS Floating Windows
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"

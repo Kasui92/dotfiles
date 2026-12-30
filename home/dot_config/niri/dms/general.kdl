@@ -5,10 +5,3 @@ layer-rule {
     match namespace="^quickshell$"
     place-within-backdrop true
 }
-
-window-rule {
-    match app-id=r#"org.quickshell$"#
-    match app-id=r#"com.danklinux.dms$"#
-    match app-id=r#"dev.duxlabs.shell$"#
-    open-floating true
-}

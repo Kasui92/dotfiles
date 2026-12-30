@@ -14,10 +14,6 @@ overview {
     }
 }
 
-environment {
-    XDG_CURRENT_DESKTOP "niri"
-}
-
 hotkey-overlay {
     skip-at-startup
 }

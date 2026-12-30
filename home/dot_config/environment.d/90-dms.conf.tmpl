@@ -1,5 +1,7 @@
 ELECTRON_OZONE_PLATFORM_HINT=auto
-{{ if lookPath "alacritty" -}}
+{{ if lookPath "foot" -}}
+TERMINAL=foot
+{{ else if lookPath "alacritty" -}}
 TERMINAL=alacritty
 {{ end -}}
 

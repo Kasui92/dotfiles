@@ -16,6 +16,21 @@ window-rule {
     clip-to-geometry true
 }
 
+// Mark the window being shared in a screencast
+window-rule {
+    match is-window-cast-target=true
+
+    focus-ring {
+        active-color "#eb6f92"
+        inactive-color "#7d3a4d"
+    }
+
+    tab-indicator {
+        active-color "#eb6f92"
+        inactive-color "#7d3a4d"
+    }
+}
+
 window-rule {
     match app-id=r#"^gnome-control-center$"#
     match app-id=r#"^pavucontrol$"#
@@ -39,6 +54,8 @@ window-rule {
     match app-id=r#"^bitwarden$"#
     default-column-width { fixed 1000; }
     default-window-height { fixed 700; }
+    // Black rectangle: kind="hide" would reveal the windows underneath
+    block-out-from "screencast"
 }
 
 window-rule {
@@ -56,6 +73,13 @@ window-rule {
 
 window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"^zen$"# title="^Picture-in-Picture$"
+    open-floating true
+    // Keep the focus on the current window when it pops up
+    on-xdg-activate "set-urgent"
+}
+
+window-rule {
     match app-id="zoom"
     open-floating true
 }

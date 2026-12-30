@@ -34,4 +34,6 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 debug {
     honor-xdg-activation-with-invalid-serial
+    // Chromium and Electron apps skip notifications while they look active
+    deactivate-unfocused-windows
 }

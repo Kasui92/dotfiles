@@ -21,6 +21,7 @@ binds {
     Mod+U { focus-workspace-down; }
     Mod+Page_Up { focus-workspace-up; }
     Mod+Page_Down { focus-workspace-down; }
+    Mod+Tab { focus-workspace-previous; }
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
 
@@ -40,6 +41,12 @@ binds {
     Mod+Shift+7 { move-column-to-workspace 7; }
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
+
+    // Move columns to a new workspace
+    Mod+Ctrl+Shift+I { move-column-to-new-workspace-above; }
+    Mod+Ctrl+Shift+Page_Up { move-column-to-new-workspace-above; }
+    Mod+Ctrl+Shift+U { move-column-to-new-workspace-below; }
+    Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
 
     // Reorder
     Mod+Shift+I { move-workspace-up; }
@@ -130,6 +137,16 @@ binds {
     Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
     Mod+Shift+Ctrl+Up { move-column-to-monitor-up; }
 
+    // Move workspaces
+    Mod+Shift+Alt+Down { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+H { move-workspace-to-monitor-left; }
+    Mod+Shift+Alt+J { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+K { move-workspace-to-monitor-up; }
+    Mod+Shift+Alt+L { move-workspace-to-monitor-right; }
+    Mod+Shift+Alt+Left { move-workspace-to-monitor-left; }
+    Mod+Shift+Alt+Right { move-workspace-to-monitor-right; }
+    Mod+Shift+Alt+Up { move-workspace-to-monitor-up; }
+
     // Screenshots
     // Window
     Alt+Print { screenshot-window; }
@@ -143,10 +160,18 @@ binds {
     Print { screenshot; }
     XF86Launch1 { screenshot; }
 
-    // Overview
-    Mod+O repeat=false { toggle-overview; }
+    // Screencast: what the "niri Dynamic Cast Target" stream shows
+    Mod+Alt+C hotkey-overlay-title="Screencast: Clear Target" { clear-dynamic-cast-target; }
+    Mod+Alt+M hotkey-overlay-title="Screencast: Show Monitor" { set-dynamic-cast-monitor; }
+    Mod+Alt+W hotkey-overlay-title="Screencast: Show Window" { set-dynamic-cast-window; }
+
+    // Overview: tap Mod by itself
+    Mod {
+        release { toggle-overview; }
+    }
+
+    // Help
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+Tab repeat=false { toggle-overview; }
 
     // System
     Mod+Shift+E { quit; }
